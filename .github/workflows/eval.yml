@@ -1,0 +1,41 @@
+name: Tests and retrieval evaluation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: assistant
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d assistant"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "psycopg[binary]" httpx pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Load the documentation (keyword index only)
+        run: python -m ingest.load
+      - name: Score keyword retrieval against the test set
+        run: python -m evals.score --modes keyword
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/
