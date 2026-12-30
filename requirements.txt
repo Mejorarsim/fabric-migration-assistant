@@ -1,0 +1,7 @@
+psycopg[binary]
+httpx
+fastapi
+uvicorn
+streamlit
+sentence-transformers
+pytest
