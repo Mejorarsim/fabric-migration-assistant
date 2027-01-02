@@ -33,14 +33,14 @@ def cited_numbers(text: str) -> list[int]:
     return sorted({int(n) for n in re.findall(r"\[(\d+)\]", text)})
 
 
-def chat(messages: list[dict], temperature: float = 0.0) -> tuple[str, dict]:
+def chat(messages: list[dict], temperature: float | None = settings.LLM_TEMPERATURE) -> tuple[str, dict]:
     """One call to an OpenAI style chat completions endpoint. Returns the text and token usage."""
     if not settings.LLM_API_KEY or not settings.LLM_MODEL:
         raise RuntimeError("Set LLM_API_KEY and LLM_MODEL to generate answers.")
     response = httpx.post(
         f"{settings.LLM_BASE_URL.rstrip('/')}/chat/completions",
         headers={"Authorization": f"Bearer {settings.LLM_API_KEY}"},
-        json={"model": settings.LLM_MODEL, "messages": messages, "temperature": temperature},
+        json={"model": settings.LLM_MODEL, "messages": messages, **({} if temperature is None else {"temperature": temperature})},
         timeout=60,
     )
     response.raise_for_status()

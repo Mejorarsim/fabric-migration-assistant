@@ -14,6 +14,8 @@ RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")
+# Sampling temperature. Set LLM_TEMPERATURE=none for models that only accept their default.
+LLM_TEMPERATURE = None if os.getenv("LLM_TEMPERATURE", "0").strip().lower() in ("", "none") else float(os.getenv("LLM_TEMPERATURE", "0"))
 
 # Prices in US dollars per million tokens, used only to report cost per question.
 PRICE_IN = float(os.getenv("LLM_PRICE_IN", "0"))
