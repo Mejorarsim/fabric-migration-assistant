@@ -1,0 +1,320 @@
+{
+  "run_at": "2027-01-02T13:35:34+00:00",
+  "retrieval": {
+    "hybrid_rerank": {
+      "questions": 26,
+      "hit_at_5": 0.808,
+      "mrr": 0.591,
+      "median_seconds": 2.913,
+      "misses": [
+        {
+          "id": "q01",
+          "question": "What is the recommended way to plan a move from a Synapse dedicated SQL pool to a Fabric warehouse?",
+          "rank": 6,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md"
+          ]
+        },
+        {
+          "id": "q08",
+          "question": "How do I load files from storage into a warehouse table with a single statement?",
+          "rank": 6,
+          "got": [
+            "fabric/data-warehouse/ingest-data-into-table.md",
+            "fabric/data-warehouse/create-table.md",
+            "fabric/data-warehouse/ingest-data.md"
+          ]
+        },
+        {
+          "id": "q10",
+          "question": "How do I query a table as it looked yesterday?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/sql-query-editor.md",
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/query-warehouse.md"
+          ]
+        },
+        {
+          "id": "q12",
+          "question": "What replaces resource classes for managing concurrency in a Fabric warehouse?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "How do I read from a Synapse dedicated SQL pool in a Fabric copy activity?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "synapse/synapse-analytics/quickstart-copy-activity-load-sql-pool.md"
+          ]
+        }
+      ]
+    }
+  },
+  "answers": {
+    "hybrid_rerank": {
+      "groundedness": 0.989,
+      "refusal_rate_unanswerable": 1.0,
+      "wrongly_refused": "3 of 26",
+      "median_seconds": 4.726,
+      "mean_cost_usd": 0.00021,
+      "rows": [
+        {
+          "id": "q01",
+          "refused": false,
+          "answer": "- Start with a small, simple workload that can demonstrate Fabric\u2019s benefits, give your team migration experience, and serve as a template for later migrations.[4]\n- Inventory the objects to migrate and document the process so you can repeat it for other pools or workloads.[4]\n- Choose enough data to demonstrate Fabric\u2019s capabilities without delaying value; 1\u201310 TB is a typical initial migration size.[4]\n- For ingestion, use `COPY INTO` or Fabric Data Factory when the files are already in ADLS Gen2.[2]",
+          "judge": {
+            "claims": 4,
+            "supported": 4
+          }
+        },
+        {
+          "id": "q02",
+          "refused": false,
+          "answer": "You can use:\n\n- **Fabric Data Factory** Copy data assistant with a ForEach Copy Activity to convert table DDL and copy data into Fabric Data Warehouse. [4]\n- **SQL Database Projects** to convert and create the schema, and extract data to ADLS; ingest the data with `COPY INTO` or Data Factory. [3]\n- **Stored procedures in the Synapse dedicated SQL pool** for schema conversion and data extraction; ingest the data with `COPY INTO` or Data Factory. [5]",
+          "judge": {
+            "claims": 3,
+            "supported": 2
+          }
+        },
+        {
+          "id": "q03",
+          "refused": false,
+          "answer": "Yes. A DACPAC contains database-object metadata, including stored procedures and functions, and the Migration Assistant can translate that T-SQL metadata to syntax supported by Fabric Data Warehouse. [1][5] Data must be copied separately using a Fabric Data Factory copy job. [2]",
+          "judge": {
+            "claims": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "q04",
+          "refused": false,
+          "answer": "1. Create the destination tables in Fabric Data Warehouse with `IDENTITY` columns. [1][3]\n2. Enable `SET IDENTITY_INSERT` and insert the historical rows with their original identity values; for larger datasets, you can use `COPY INTO` with `IDENTITY_INSERT = 'ON'`. [1][2]\n3. After loading, run `DBCC CHECKIDENT` with `RESEED` on each table so identity generation resumes without colliding with migrated values. [1][5]\n4. Update foreign key references if needed to maintain referential integrity. [1]",
+          "judge": {
+            "claims": 4,
+            "supported": 4
+          }
+        },
+        {
+          "id": "q05",
+          "refused": false,
+          "answer": "Fabric Warehouse doesn\u2019t have full T-SQL compatibility with source warehouses [2]. Unsupported features include:\n\n- **Transactions:** distributed, savepoint, named, and marked transactions [1].\n- **Commands and query features:** `BULK LOAD` (though `bcp` is available as a preview feature), `CREATE USER`, `SELECT ... FOR XML`, `SET ROWCOUNT`, `SET TRANSACTION ISOLATION LEVEL`, `PREDICT`, recursive queries, synonyms, triggers, materialized views, and manually created multi-column statistics [3].\n- **Other limitations:** queries targeting system or user tables, `FOR JSON` inside subqueries, schema or table names containing `/` or `\\`, T-SQL regular-expression table-valued functions, vector data type and search functions, external tables, and multi-statement TVFs [2][3].\n- SQL authentication and column-level encryption also have documented workarounds rather than direct support [2].\n\nIndexes and transparent data encryption (TDE) are no longer needed in Fabric Warehouse, according to the documentation [2].",
+          "judge": {
+            "claims": 27,
+            "supported": 27
+          }
+        },
+        {
+          "id": "q06",
+          "refused": false,
+          "answer": "No. Primary key constraints must be `NONCLUSTERED` and `NOT ENFORCED`, and foreign key constraints must be `NOT ENFORCED`.[1]",
+          "judge": {
+            "claims": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "q07",
+          "refused": false,
+          "answer": "For persisted tables and views, Fabric Data Warehouse does not support **json**, **xml**, **CLR user-defined types**, or **vector**. [2]\n\nFor JSON, use `varchar`; the other listed types have no equivalent. [2]",
+          "judge": {
+            "claims": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "q08",
+          "refused": false,
+          "answer": "Use `COPY INTO` to load files into an existing warehouse table in one statement. For example: [1][4]\n\n```sql\nCOPY INTO dbo.fact_sale\nFROM 'https://<storage-account>/<path>/'\nWITH (FILE_TYPE = 'CSV', FIRSTROW = 2);\n```\n\nTo create and populate a new table from a Parquet file in one statement, use `CREATE TABLE AS SELECT` (CTAS). [2]",
+          "judge": {
+            "claims": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "q09",
+          "refused": false,
+          "answer": "Yes. Set the workspace\u2019s Data Warehouse collation to **Case insensitive** before creating a new warehouse, or create one with a non-default collation using the REST API. [2][5]  \nYou can\u2019t change the collation of an existing warehouse. [2]",
+          "judge": {
+            "claims": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "q10",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q11",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q12",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q13",
+          "refused": false,
+          "answer": "Go to **Warehouse Settings > Restore points**, select the restore point you want, then choose **Restore** from its context menu. [3][2]\n\nReview and confirm the dialog by selecting the checkbox and **Restore**. The operation replaces the current warehouse with the restored version, while keeping the same warehouse name. [2][5]\n\nWhen the restore completes, refresh Object Explorer and your reports. [2]",
+          "judge": {
+            "claims": 8,
+            "supported": 8
+          }
+        },
+        {
+          "id": "q14",
+          "refused": false,
+          "answer": "Key differences described in the sources:\n\n- Fabric Data Factory uses OneLake as a unified storage layer, reducing infrastructure complexity and data movement; pipelines can work with live data through OneLake shortcuts and cross-tenant sharing. [1]\n- Fabric lakehouses and warehouses can be pipeline sources or destinations, and pipelines can work with lakehouse tables backed by OneLake shortcuts without first copying external data into the workspace. Fabric Data Factory also includes Copilot to help create and manage pipelines, dataflows, and other Data Factory items. [3]\n- Fabric adds Outlook, Teams, semantic model refresh, and Dataflow Gen2 activities. [2]\n- For private networking, ADF Managed VNet is managed by Microsoft and offers less control over network settings, while the Fabric VNet data gateway is deployed in your Azure virtual network and gives you control over networking, firewall, and scaling. [4]\n- ADF\u2019s self-hosted integration runtime supports Data Factory, Azure Synapse Analytics, Azure Machine Learning studio, and Azure Purview; the on-premises data gateway supports Power BI, Power Apps, Power Automate, Azure Analysis Services, Logic Apps, and several Fabric services. [5]",
+          "judge": {
+            "claims": 35,
+            "supported": 35
+          }
+        },
+        {
+          "id": "q15",
+          "refused": false,
+          "answer": "Use the `Microsoft.FabricPipelineUpgrade` PowerShell module; the documented process is to prepare and connect your Azure and Fabric environments, upgrade the pipelines, map linked services to Fabric connections, and validate the results. [5]\n\nFirst import your ADF resources, then create any missing Fabric connections and a JSON resolution file that maps ADF linked services to those connections. [1][2][3] Finally, run the upgrade pipeline below, changing the placeholders and resolution-file path; `-PipelineName` can target one pipeline, or you can configure the import to include all supported resources. [1][3]\n\n```powershell\nImport-AdfFactory -SubscriptionId <subscription ID> -ResourceGroupName <resource group> -FactoryName <factory> -PipelineName <pipeline> -AdfToken $adfSecureToken |\n  ConvertTo-FabricResources |\n  Import-FabricResolutions -ResolutionsFilename \"<path to your resolutions file>\" |\n  Export-FabricResources -Region <region> -Workspace <workspaceId> -Token $fabricSecureToken\n```\n\nThe `-Region` parameter is optional when your Fabric workspace is in the same region as your ADF. [1]",
+          "judge": {
+            "claims": 9,
+            "supported": 9
+          }
+        },
+        {
+          "id": "q16",
+          "refused": false,
+          "answer": "In Fabric Data Factory, use the Copy data assistant to connect to the Synapse dedicated SQL pool and select the tables to copy; it generates a `SELECT` query for each selected table and a ForEach loop to run the copy activities. [2]\n\nThe copy stages data from the pool to ADLS first, then loads it into Fabric Data Warehouse. [2]",
+          "judge": {
+            "claims": 4,
+            "supported": 4
+          }
+        },
+        {
+          "id": "q17",
+          "refused": false,
+          "answer": "Use a Fabric deployment pipeline to promote across environments, such as development \u2192 test \u2192 production. [4] Create the deployment pipeline and define its stages; Development, Test, and Production are the defaults. [1] For governed promotions, gate the move into production with an Approval activity. [3]",
+          "judge": {
+            "claims": 3,
+            "supported": 3
+          }
+        },
+        {
+          "id": "q18",
+          "refused": false,
+          "answer": "You can move Synapse notebooks to Fabric in three ways: use the migration assistant, manually export and import `.ipynb` files, or use a script with the Fabric API.[4]\n\n**Manual export and import:**\n1. In Synapse Studio, right-click a notebook, select **Export > Notebook (.ipynb)**, and save the file.[1]\n2. In Fabric, open your workspace\u2019s **Data Engineering** homepage, select **Import notebook**, choose the `.ipynb` file, and upload it.[1]\n3. Open the imported notebook in your Fabric workspace.[1]\n\n**Using the Fabric API:** Have a Fabric workspace and, if needed, create a lakehouse in it.[2] Import the migration notebook into Fabric, configure its source and destination parameters, then run its first two cells to export notebooks to OneLake.[5] Validate the workspace and prefix settings, then run the third cell to import the notebooks into Fabric.[3]",
+          "judge": {
+            "claims": 14,
+            "supported": 14
+          }
+        },
+        {
+          "id": "q19",
+          "refused": false,
+          "answer": "Synapse pool settings aren\u2019t described as transferring automatically. Check the source pool\u2019s Spark version, node family and size, and autoscaling settings, then configure the corresponding Fabric custom pool and select a runtime version. [2][4]\n\nIf the Synapse pool has no custom configuration or libraries and Medium nodes meet your needs, you can use Fabric\u2019s default Starter Pool instead of migrating the pool. [1]",
+          "judge": {
+            "claims": 5,
+            "supported": 4
+          }
+        },
+        {
+          "id": "q20",
+          "refused": false,
+          "answer": "Create a shortcut in the lakehouse\u2019s **Files** section pointing to the Synapse Spark warehouse directory, then import the HMS metadata notebook into your Fabric workspace. [5]\n\nConfigure `WarehouseMappings` to replace the old warehouse paths with the shortcut paths, and run the notebook to create the databases, tables, and partitions in the lakehouse; managed tables are converted to external tables. [3][4]\n\nVerify the migration by checking the lakehouse explorer\u2019s **Tables** section, or use `SHOW TABLES IN <lakehouse_name>` to list tables. [1][4]",
+          "judge": {
+            "claims": 8,
+            "supported": 8
+          }
+        },
+        {
+          "id": "q21",
+          "refused": false,
+          "answer": "NotebookUtils (`notebookutils`) is the recommended replacement for `mssparkutils` in Fabric notebooks; existing `mssparkutils` code remains backward compatible for now. [2]",
+          "judge": {
+            "claims": 2,
+            "supported": 2
+          }
+        },
+        {
+          "id": "q22",
+          "refused": false,
+          "answer": "V-Order is a write-time optimization that reorganizes Parquet files\u2014using sorting, encoding, and compression\u2014to improve read performance across Fabric engines. [1][2]\n\nFor a Fabric warehouse, generally leave it switched on, especially if you run frequent queries or analytics. [1] Consider turning it off only for a strictly write-intensive warehouse that isn\u2019t queried often; disabling it is irreversible, so test your workload first. [1][5]",
+          "judge": {
+            "claims": 8,
+            "supported": 8
+          }
+        },
+        {
+          "id": "q23",
+          "refused": false,
+          "answer": "Create a OneLake shortcut in your Fabric Lakehouse that points to the existing ADLS Gen2 paths; this lets you use the data without copying it [2]. Delta data in the Tables section is automatically registered in the Lakehouse catalog, while CSV, JSON, and Parquet data appears in the Files section [2].",
+          "judge": {
+            "claims": 4,
+            "supported": 4
+          }
+        },
+        {
+          "id": "q24",
+          "refused": false,
+          "answer": "Choose a **lakehouse** if you prefer Spark, work with unstructured as well as structured data, or need data engineering and data science workflows. [3][4]\n\nChoose a **warehouse** if you prefer T-SQL, work with structured data, need multi-table transactions, or focus on BI reporting and dimensional modeling. [3][4]\n\nYou can also use both in the same workspace\u2014for example, transform data in a lakehouse and expose curated datasets through a warehouse. [4]",
+          "judge": {
+            "claims": 9,
+            "supported": 9
+          }
+        },
+        {
+          "id": "q25",
+          "refused": false,
+          "answer": "- **Hash-distributed:** Rows are assigned using a hash algorithm; this can improve query performance on large fact tables. [5]\n- **Round-robin:** Rows are assigned across distributions in sequence after a distribution is chosen at random. It can load quickly, but joins may require data reshuffling and take longer. [1]\n- **Replicated:** A small table is copied across all compute nodes. [5]",
+          "judge": {
+            "claims": 6,
+            "supported": 6
+          }
+        },
+        {
+          "id": "q26",
+          "refused": false,
+          "answer": "Dedicated SQL pools create automatic snapshots throughout the day; the pool must be active for restore points to be created, and frequent pausing can prevent them, so create a user-defined restore point before pausing. [2]\n\nSnapshots are retained for seven days, and the dedicated SQL pool has an eight-hour recovery point objective; you can restore in the primary region to a snapshot from the past seven days. [2]\n\nGeo-redundant backups can be used to restore to a different geographic region. [1]\n\nWhen a pool is dropped, a final snapshot is saved for seven days, unless the pool was paused when dropped. [5]",
+          "judge": {
+            "claims": 10,
+            "supported": 10
+          }
+        },
+        {
+          "id": "q27",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q28",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q29",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        },
+        {
+          "id": "q30",
+          "refused": true,
+          "answer": "I can't answer that from the documentation I have."
+        }
+      ]
+    }
+  },
+  "snapshots": {
+    "snapshot_fabric": "b9387e5cc787745a46b0d718bacaf0c26f819c46 2026-12-31",
+    "snapshot_synapse": "4ced94ace7adc73f88d09e8d092fbb8a3bdab421 2027-01-01"
+  }
+}

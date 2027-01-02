@@ -1,0 +1,342 @@
+{
+  "run_at": "2027-01-02T13:12:00+00:00",
+  "retrieval": {
+    "keyword": {
+      "questions": 26,
+      "hit_at_5": 0.5,
+      "mrr": 0.391,
+      "median_seconds": 0.148,
+      "misses": [
+        {
+          "id": "q04",
+          "question": "How do I carry over tables that use IDENTITY when I migrate?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql/create-use-external-tables.md",
+            "synapse/synapse-analytics/migration-guides/netezza/2-etl-load-migration-considerations.md",
+            "synapse/synapse-analytics/migration-guides/oracle/2-etl-load-migration-considerations.md"
+          ]
+        },
+        {
+          "id": "q05",
+          "question": "Which T-SQL features are not available in a Fabric warehouse?",
+          "rank": 8,
+          "got": [
+            "fabric/data-warehouse/migration-sql-server-planning.md",
+            "synapse/synapse-analytics/sql-data-warehouse/workspace-connected-experience.md",
+            "fabric/data-warehouse/migration-assistant.md"
+          ]
+        },
+        {
+          "id": "q06",
+          "question": "Are primary key and foreign key constraints enforced in Fabric Data Warehouse?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/migration-sql-server-planning.md",
+            "fabric/data-warehouse/tsql-surface-area.md",
+            "fabric/data-warehouse/migration-assistant.md"
+          ]
+        },
+        {
+          "id": "q08",
+          "question": "How do I load files from storage into a warehouse table with a single statement?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/load-data-wideworldimportersdw.md",
+            "synapse/synapse-analytics/sql-data-warehouse/sql-data-warehouse-load-from-azure-blob-storage-with-polybase.md",
+            "synapse/synapse-analytics/sql/develop-tables-external-tables.md"
+          ]
+        },
+        {
+          "id": "q10",
+          "question": "How do I query a table as it looked yesterday?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/visual-query-editor.md",
+            "fabric/data-factory/dataflow-gen2-my-queries-shared-queries.md",
+            "synapse/synapse-analytics/sql-data-warehouse/design-guidance-for-replicated-tables.md"
+          ]
+        },
+        {
+          "id": "q12",
+          "question": "What replaces resource classes for managing concurrency in a Fabric warehouse?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "How do I read from a Synapse dedicated SQL pool in a Fabric copy activity?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/workspace-connected-experience.md",
+            "synapse/synapse-analytics/sql-data-warehouse/sql-data-warehouse-reference-powershell-cmdlets.md",
+            "synapse/synapse-analytics/sql-data-warehouse/workspace-connected-experience.md"
+          ]
+        },
+        {
+          "id": "q17",
+          "question": "How do I promote pipelines from a development workspace to production?",
+          "rank": 8,
+          "got": [
+            "fabric/data-factory/invoke-pipeline-activity.md",
+            "fabric/data-factory/expression-language.md",
+            "fabric/data-factory/parameters.md"
+          ]
+        },
+        {
+          "id": "q20",
+          "question": "How do I bring Hive Metastore table definitions across to a lakehouse?",
+          "rank": null,
+          "got": [
+            "fabric/data-engineering/troubleshoot-lakehouse.md",
+            "fabric/data-engineering/troubleshoot-lakehouse.md",
+            "fabric/data-engineering/troubleshoot-lakehouse.md"
+          ]
+        },
+        {
+          "id": "q21",
+          "question": "What replaces mssparkutils in Fabric notebooks?",
+          "rank": null,
+          "got": [
+            "fabric/data-engineering/migrate-synapse-notebooks.md",
+            "fabric/data-engineering/fabric-notebook-toolkit.md",
+            "fabric/data-engineering/fabric-notebook-toolkit.md"
+          ]
+        },
+        {
+          "id": "q23",
+          "question": "How can I use data that sits in ADLS Gen2 without copying it into Fabric?",
+          "rank": null,
+          "got": [
+            "fabric/fundamentals/decision-guide-pipeline-dataflow-spark.md",
+            "synapse/synapse-analytics/migration-guides/netezza/7-beyond-data-warehouse-migration.md",
+            "synapse/synapse-analytics/migration-guides/oracle/7-beyond-data-warehouse-migration.md"
+          ]
+        },
+        {
+          "id": "q24",
+          "question": "Should I build on a lakehouse or a warehouse?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/create-warehouse.md",
+            "fabric/data-warehouse/cross-warehouse-development-database-projects.md",
+            "fabric/data-warehouse/data-warehousing.md"
+          ]
+        },
+        {
+          "id": "q25",
+          "question": "What is the difference between hash, round robin and replicated tables in a dedicated SQL pool?",
+          "rank": 6,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/sql-data-warehouse-restore-active-paused-dw.md",
+            "synapse/synapse-analytics/sql-data-warehouse/sql-data-warehouse-reference-powershell-cmdlets.md",
+            "synapse/synapse-analytics/sql-data-warehouse/workspace-connected-experience.md"
+          ]
+        }
+      ]
+    },
+    "vector": {
+      "questions": 26,
+      "hit_at_5": 0.769,
+      "mrr": 0.672,
+      "median_seconds": 0.027,
+      "misses": [
+        {
+          "id": "q10",
+          "question": "How do I query a table as it looked yesterday?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/monitor.md"
+          ]
+        },
+        {
+          "id": "q11",
+          "question": "How do I see which queries are running right now in the warehouse?",
+          "rank": 9,
+          "got": [
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/warehouse-workspace-monitoring.md"
+          ]
+        },
+        {
+          "id": "q12",
+          "question": "What replaces resource classes for managing concurrency in a Fabric warehouse?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/guidelines-warehouse-performance.md",
+            "fabric/fundamentals/ideas-data-platform-integration.md",
+            "fabric/data-warehouse/architecture.md"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "How do I read from a Synapse dedicated SQL pool in a Fabric copy activity?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-factory/copy-performance-sql-databases.md"
+          ]
+        },
+        {
+          "id": "q22",
+          "question": "What is V-Order and should I leave it switched on?",
+          "rank": 7,
+          "got": [
+            "fabric/data-warehouse/v-order.md",
+            "fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings.md",
+            "fabric/data-warehouse/disable-v-order.md"
+          ]
+        },
+        {
+          "id": "q23",
+          "question": "How can I use data that sits in ADLS Gen2 without copying it into Fabric?",
+          "rank": 8,
+          "got": [
+            "fabric/data-engineering/migrate-synapse-data-pipelines.md",
+            "fabric/data-engineering/synapse-migration-hms-data.md",
+            "synapse/synapse-analytics/quickstart-read-from-gen2-to-pandas-dataframe.md"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "questions": 26,
+      "hit_at_5": 0.769,
+      "mrr": 0.598,
+      "median_seconds": 0.159,
+      "misses": [
+        {
+          "id": "q10",
+          "question": "How do I query a table as it looked yesterday?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/sql-query-editor.md",
+            "fabric/data-warehouse/visual-query-editor.md"
+          ]
+        },
+        {
+          "id": "q11",
+          "question": "How do I see which queries are running right now in the warehouse?",
+          "rank": 8,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/sql-data-warehouse-manage-monitor.md",
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/query-insights.md"
+          ]
+        },
+        {
+          "id": "q12",
+          "question": "What replaces resource classes for managing concurrency in a Fabric warehouse?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/git-integration.md",
+            "fabric/data-warehouse/guidelines-warehouse-performance.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "How do I read from a Synapse dedicated SQL pool in a Fabric copy activity?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "synapse/synapse-analytics/sql/how-to-pause-resume-pipelines.md",
+            "synapse/synapse-analytics/get-started-analyze-sql-pool.md"
+          ]
+        },
+        {
+          "id": "q23",
+          "question": "How can I use data that sits in ADLS Gen2 without copying it into Fabric?",
+          "rank": null,
+          "got": [
+            "fabric/data-engineering/synapse-migration-hms-data.md",
+            "fabric/data-engineering/migrate-synapse-data-pipelines.md",
+            "fabric/data-engineering/migrate-synapse-data-pipelines.md"
+          ]
+        },
+        {
+          "id": "q24",
+          "question": "Should I build on a lakehouse or a warehouse?",
+          "rank": 9,
+          "got": [
+            "fabric/data-warehouse/data-warehousing.md",
+            "fabric/data-engineering/lakehouse-overview.md",
+            "fabric/data-factory/common-dbt-job-patterns.md"
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "questions": 26,
+      "hit_at_5": 0.808,
+      "mrr": 0.591,
+      "median_seconds": 2.738,
+      "misses": [
+        {
+          "id": "q01",
+          "question": "What is the recommended way to plan a move from a Synapse dedicated SQL pool to a Fabric warehouse?",
+          "rank": 6,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md"
+          ]
+        },
+        {
+          "id": "q08",
+          "question": "How do I load files from storage into a warehouse table with a single statement?",
+          "rank": 6,
+          "got": [
+            "fabric/data-warehouse/ingest-data-into-table.md",
+            "fabric/data-warehouse/create-table.md",
+            "fabric/data-warehouse/ingest-data.md"
+          ]
+        },
+        {
+          "id": "q10",
+          "question": "How do I query a table as it looked yesterday?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/sql-query-editor.md",
+            "fabric/data-warehouse/query-warehouse.md",
+            "fabric/data-warehouse/query-warehouse.md"
+          ]
+        },
+        {
+          "id": "q12",
+          "question": "What replaces resource classes for managing concurrency in a Fabric warehouse?",
+          "rank": null,
+          "got": [
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md",
+            "synapse/synapse-analytics/sql-data-warehouse/resource-classes-for-workload-management.md"
+          ]
+        },
+        {
+          "id": "q16",
+          "question": "How do I read from a Synapse dedicated SQL pool in a Fabric copy activity?",
+          "rank": null,
+          "got": [
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "fabric/data-warehouse/migration-synapse-dedicated-sql-pool-methods.md",
+            "synapse/synapse-analytics/quickstart-copy-activity-load-sql-pool.md"
+          ]
+        }
+      ]
+    }
+  },
+  "answers": {},
+  "snapshots": {
+    "snapshot_fabric": "b9387e5cc787745a46b0d718bacaf0c26f819c46 2026-12-31",
+    "snapshot_synapse": "4ced94ace7adc73f88d09e8d092fbb8a3bdab421 2027-01-01"
+  }
+}
